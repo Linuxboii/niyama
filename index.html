@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niyama</title>
+<meta name="description" content="Regex workbench: live highlighting, capture groups, plain-English explanation, replace preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..900,0..1,0..1,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1 class="brand">Niyama</h1>
+  <p class="tag">Write a pattern, see what it matches and why.</p>
+  <button id="theme" class="btn ghost" aria-label="Toggle light or dark interface">Theme</button>
+</header>
+
+<main>
+  <section class="pattern-block" aria-label="Pattern">
+    <div class="pattern-row">
+      <span class="slash" aria-hidden="true">/</span>
+      <label class="sr" for="pattern">Pattern</label>
+      <input id="pattern" class="pattern" spellcheck="false" autocomplete="off" autocapitalize="off">
+      <span class="slash" aria-hidden="true">/</span>
+      <div class="flags" role="group" aria-label="Flags">
+        <button data-flag="g" aria-pressed="false" title="global: find all matches">g</button>
+        <button data-flag="i" aria-pressed="false" title="ignore case">i</button>
+        <button data-flag="m" aria-pressed="false" title="multiline: ^ and $ match at line breaks">m</button>
+        <button data-flag="s" aria-pressed="false" title="dotAll: . matches line breaks">s</button>
+        <button data-flag="u" aria-pressed="false" title="unicode">u</button>
+        <button data-flag="v" aria-pressed="false" title="unicode sets">v</button>
+        <button data-flag="y" aria-pressed="false" title="sticky: match only at lastIndex">y</button>
+      </div>
+    </div>
+    <div id="strip" class="strip" aria-hidden="true"></div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="work">
+    <div class="col-left">
+      <section class="block" aria-labelledby="h-test">
+        <div class="block-head">
+          <h2 id="h-test">Test text</h2>
+          <span id="count" class="count"></span>
+        </div>
+        <div class="editor">
+          <div class="backdrop" aria-hidden="true"><div id="hl" class="hl"></div></div>
+          <label class="sr" for="text">Test text</label>
+          <textarea id="text" spellcheck="false"></textarea>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="h-replace">
+        <div class="block-head"><h2 id="h-replace">Replace</h2></div>
+        <label class="sr" for="replace">Replacement</label>
+        <input id="replace" class="replace" spellcheck="false" placeholder="$<day>/$<month>/$<year>">
+        <p class="hint">Use <code>$1</code>, <code>$&lt;name&gt;</code>, <code>$&amp;</code> for the whole match, <code>$$</code> for a dollar sign.</p>
+        <pre id="replaced" class="replaced" tabindex="0" aria-label="Replace preview"></pre>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="block" aria-labelledby="h-explain">
+        <div class="block-head"><h2 id="h-explain">Explanation</h2></div>
+        <ol id="explain" class="explain"></ol>
+      </section>
+
+      <section class="block" aria-labelledby="h-groups">
+        <div class="block-head"><h2 id="h-groups">Matches and groups</h2></div>
+        <div class="table-wrap" tabindex="0" aria-label="Matches table, scrollable"><table id="groups" class="groups"></table></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="lower">
+    <section class="block" aria-labelledby="h-saved">
+      <div class="block-head"><h2 id="h-saved">Saved patterns</h2></div>
+      <form id="save-form" class="save-form">
+        <label class="sr" for="save-name">Name for this pattern</label>
+        <input id="save-name" placeholder="Name this pattern" required maxlength="60">
+        <button class="btn" type="submit">Save pattern</button>
+      </form>
+      <ul id="saved" class="saved"></ul>
+    </section>
+
+    <section class="block" aria-labelledby="h-cheat">
+      <div class="block-head"><h2 id="h-cheat">Cheat sheet</h2><span class="count">Select a token to insert it</span></div>
+      <div id="cheat" class="cheat"></div>
+    </section>
+  </div>
+</main>
+
+<script src="regex.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
